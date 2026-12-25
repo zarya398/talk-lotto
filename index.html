@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2edf9"><meta name="description" content="Draw a lucky conversation question in English or Spanish.">
+<title>Talk Lotto · Speaking Room</title>
+<link rel="stylesheet" href="style.css"><script defer src="topics.js"></script><script defer src="english-extra-topics.js"></script><script defer src="spanish-topics.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<div class="shell">
+<header class="header">
+<div class="brand"><div class="brand-mark">?</div><span>speaking room<span class="brand-accent">.</span></span></div>
+<div class="language-switch" id="language-switch" role="group" aria-label="Conversation language"><button id="english" data-language="en" aria-pressed="true" lang="en">English</button><button id="spanish" data-language="es" aria-pressed="false" lang="es">Español</button></div>
+<div class="session"><span id="sessionCount">00</span><span data-i18n="drawn">drawn this session</span></div>
+</header>
+<section class="top">
+<div class="headline"><p class="eyebrow" data-i18n="game">THE CONVERSATION GAME</p><h1>Talk<span> lotto.</span></h1><p data-i18n="tagline">Draw a ball. Get a question. Start talking.</p></div>
+<section class="levels" aria-label="English level"><div class="label-row"><h2 data-i18n="level">Choose your level</h2><span id="levelDescription">Intermediate</span></div><div class="level-grid" id="levels"></div></section>
+</section>
+<main class="workbench">
+<section class="machine-panel" aria-label="Lottery machine">
+<div class="machine-heading"><div><p class="eyebrow" data-i18n="machine">THE QUESTION MACHINE</p><h2 data-i18n="lucky">Feeling lucky?</h2></div><span class="counter"><span id="ballsLeft">40</span> <span data-i18n="left">questions left</span></span></div>
+<div class="machine-art" id="machineArt">
+<svg id="machineSvg" viewBox="0 0 420 385" role="img" aria-label="Colourful lottery balls inside a glass lottery drum">
+<defs>
+<linearGradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8f6ff"/><stop offset=".46" stop-color="#d6c9ff"/><stop offset="1" stop-color="#aaa0ec"/></linearGradient>
+<linearGradient id="base" x1="0" x2="0.8" y1="0" y2="1"><stop stop-color="#ff8d7e"/><stop offset="1" stop-color="#e94e60"/></linearGradient>
+<linearGradient id="pipe" x1="0" x2="0.8" y1="0" y2="1"><stop stop-color="#f0ebff"/><stop offset="1" stop-color="#ada0eb"/></linearGradient>
+<linearGradient id="stand" x1="0" x2="1"><stop stop-color="#34234f"/><stop offset="1" stop-color="#1b1636"/></linearGradient>
+<radialGradient id="ball0" cx="30%" cy="24%" r="80%"><stop stop-color="#fff5c3"/><stop offset=".5" stop-color="#ffd249"/><stop offset="1" stop-color="#e2a62c"/></radialGradient>
+<radialGradient id="ball1" cx="30%" cy="24%" r="80%"><stop stop-color="#ffb5a7"/><stop offset=".55" stop-color="#ff7f77"/><stop offset="1" stop-color="#d84e59"/></radialGradient>
+<radialGradient id="ball2" cx="30%" cy="24%" r="80%"><stop stop-color="#d5ffa6"/><stop offset=".52" stop-color="#aee66b"/><stop offset="1" stop-color="#77b64a"/></radialGradient>
+<radialGradient id="ball3" cx="30%" cy="24%" r="80%"><stop stop-color="#f5dffd"/><stop offset=".55" stop-color="#bf99f6"/><stop offset="1" stop-color="#8966c8"/></radialGradient>
+<radialGradient id="ball4" cx="30%" cy="24%" r="80%"><stop stop-color="#ccf0ff"/><stop offset=".55" stop-color="#7dcff3"/><stop offset="1" stop-color="#479bc9"/></radialGradient>
+<clipPath id="drumClip"><circle cx="185" cy="142" r="115"/></clipPath>
+</defs>
+<ellipse cx="198" cy="364" rx="157" ry="15" fill="#b9a2df" opacity=".7"/>
+<!-- The outlet chute passes behind the glass drum. -->
+<path d="M259 204 Q289 214 304 242 L347 288 Q363 306 387 306" fill="none" stroke="#382653" stroke-width="42" stroke-linecap="round"/>
+<path d="M259 204 Q289 214 304 242 L347 288 Q363 306 387 306" fill="none" stroke="url(#pipe)" stroke-width="31" stroke-linecap="round"/>
+<path d="M262 198 Q292 209 310 238 L352 281 Q368 298 387 298" fill="none" stroke="#faf7ff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<ellipse cx="389" cy="306" rx="11" ry="20" fill="#34234f"/><ellipse cx="390" cy="306" rx="6" ry="13" fill="#201934"/>
+<circle id="outlet" cx="389" cy="306" r="1" fill="transparent"/>
+<!-- Machine structure and glass. -->
+<path d="M119 240h132l29 34v68H88v-68z" fill="#36234e" stroke="#382653" stroke-width="5" stroke-linejoin="round"/>
+<path d="M126 240h118l31 33H95z" fill="#f3a7a4" stroke="#382653" stroke-width="5" stroke-linejoin="round"/>
+<rect x="94" y="273" width="182" height="70" rx="19" fill="url(#base)" stroke="#382653" stroke-width="5"/>
+<rect x="115" y="285" width="140" height="44" rx="10" fill="#31264b" stroke="#fbb1a5" stroke-width="3"/>
+<path d="M119 306H251" stroke="#543d68" stroke-width="1"/>
+<text x="185" y="302" text-anchor="middle" fill="#f9efa9" font-size="12" font-weight="800" letter-spacing="3">TALK LOTTO</text><text x="185" y="320" text-anchor="middle" fill="#f8f4ff" font-size="10" font-weight="700" letter-spacing="2">QUESTION MACHINE</text>
+<rect x="73" y="340" width="224" height="17" rx="8.5" fill="url(#stand)"/>
+<circle cx="185" cy="142" r="126" fill="#2f2248"/>
+<circle cx="185" cy="142" r="120" fill="url(#glass)" stroke="#f3edff" stroke-width="2"/>
+<g clip-path="url(#drumClip)"><ellipse cx="185" cy="230" rx="120" ry="89" fill="#b09ce5" opacity=".48"/><g id="machineBalls"></g><path d="M84 94Q104 40 158 31" fill="none" stroke="white" opacity=".66" stroke-width="11" stroke-linecap="round"/><path d="M78 112l1-5" stroke="white" opacity=".75" stroke-width="9" stroke-linecap="round"/><path d="M280 117Q300 163 275 198" fill="none" stroke="#f7f4ff" opacity=".4" stroke-width="7" stroke-linecap="round"/></g>
+<circle cx="185" cy="142" r="120" fill="none" stroke="#9378cf" stroke-width="3" opacity=".65"/>
+<rect x="153" y="5" width="64" height="13" rx="6" fill="#36234e"/><rect x="166" y="0" width="38" height="10" rx="5" fill="#ffcc57"/>
+<path d="M158 257h54" stroke="#ffb7ab" stroke-width="4" stroke-linecap="round"/>
+</svg>
+</div>
+<button class="draw" id="draw"><span class="draw-symbol" aria-hidden="true">?</span><span id="drawLabel">Draw a ball</span><kbd>N</kbd></button>
+<p class="machine-caption" id="drawStatus" aria-live="polite">A different question with every draw.</p>
+</section>
+<div class="right-stack">
+<section class="prompt-card" id="promptCard" aria-label="Conversation question" aria-busy="false" data-phase="idle">
+<div class="card-top"><span class="category" id="category">YOUR QUESTION</span><span class="level-chip" id="levelChip">B1</span></div>
+<div class="question-area" id="questionArea">
+<div class="idle-badge" id="idleBadge" aria-hidden="true">?</div>
+<div class="result-badge" id="resultBadge" hidden><span id="winningNumber"></span><span data-i18n="luckyQuestion">LUCKY QUESTION</span></div>
+<h2 id="question" aria-live="polite">What will you get?</h2>
+<p id="idleHint">Draw a ball to reveal your English conversation topic.</p>
+</div>
+<div class="prompt-footer">
+<button class="follow-btn" id="followToggle" aria-expanded="false" aria-controls="followups" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M10 4v12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> <span>Show follow-up questions</span></button>
+<div id="followups" class="followups" hidden><p data-i18n="keep">Keep the conversation going</p><ul id="followList"></ul></div>
+<button class="next" id="next" hidden><span data-i18n="againDraw">Draw another ball</span> <span class="mini-ball" aria-hidden="true">?</span></button>
+</div>
+<div id="revealAnchor" aria-hidden="true"></div>
+</section>
+<aside class="timer-card" aria-label="Speaking timer">
+<div class="timer-header"><h2 data-i18n="timer">Speaking timer</h2><button class="sound icon-button" id="sound" aria-label="Turn sound on" aria-pressed="false" title="Timer sound"><svg id="soundIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 6m0-6-4 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="timer-body">
+<div class="ring-wrap"><svg class="ring" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="108" class="track"/><circle cx="120" cy="120" r="108" class="progress" id="progress" transform="rotate(-90 120 120)"/></svg><div class="time-display"><span id="time" role="timer" aria-label="Time remaining">02:00</span><span id="timerStatus" aria-live="polite">Ready to speak</span></div></div>
+<div class="timer-controls"><div class="durations" id="durations" aria-label="Timer duration"></div>
+<label class="custom"><span data-i18n="custom">Custom minutes</span> <input id="customMinutes" type="number" min="0.5" max="60" step="0.5" inputmode="decimal" value="2" aria-label="Custom duration in minutes"></label>
+<div class="timer-actions"><button class="primary" id="start"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Start</span></button><button class="icon-button reset" id="reset" title="Reset timer" aria-label="Reset timer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2.8 7.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+</div>
+</aside>
+</div>
+</main>
+<footer><span id="footerCount">480 questions · English &amp; Spanish · A1–C2 · No repeats in each level</span><span class="shortcuts"><kbd>Space</kbd> <span data-i18n="shortcutTimer">Start / pause</span> <span>·</span> <kbd>N</kbd> <span data-i18n="shortcutDraw">Draw a ball</span></span></footer>
+</div>
+<div id="flightBall" class="flight-ball" aria-hidden="true" hidden><div class="half top-half"></div><div class="half bottom-half"></div><span id="flightNumber"></span></div>
+</body></html>
